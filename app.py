@@ -120,15 +120,12 @@ with st.sidebar:
 
     st.markdown("### Configuration")
 
-    groq_key = st.text_input(
-        "Groq API Key",
-        value=os.getenv("GROQ_API_KEY", ""),
-        type="password",
-        help="Free key at console.groq.com",
-        placeholder="gsk_...",
-    )
+    # API key is loaded from .env / Streamlit Secrets — never shown in UI
+    groq_key = os.getenv("GROQ_API_KEY", "")
     if groq_key:
-        os.environ["GROQ_API_KEY"] = groq_key
+        st.success("🔑 API key loaded", icon="✅")
+    else:
+        st.error("GROQ_API_KEY not set. Add it to Streamlit Secrets.", icon="🔒")
 
     project_name = st.text_input(
         "Project Name",
@@ -220,7 +217,7 @@ with col_reset:
         st.rerun()
 
 if not groq_key:
-    st.warning("⚠️  Enter your Groq API key in the sidebar to continue.")
+    st.warning("⚠️  GROQ_API_KEY not found. Add it to Streamlit Secrets before generating docs.")
 
 # ── Pipeline runner ───────────────────────────────────────────────────────────
 
