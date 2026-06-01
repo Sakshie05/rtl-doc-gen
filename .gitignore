@@ -1,0 +1,8 @@
+.env
+chroma_store/
+docs/
+__pycache__/
+*.pyc
+parser.out
+parsetab.py
+*.egg-info/
