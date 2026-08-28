@@ -1,5 +1,7 @@
 # RTL Documentation Generator
 
+Live Link - https://rtl-doc-gen-cbdke9wtesxgcvp4owqf4h.streamlit.app/
+
 Automated design documentation using **RAG + LLM** — inspired by RTLExplain (IBM / DAC 2025).
 
 Reads Verilog/SystemVerilog RTL, understands module hierarchy, and generates accurate, structured documentation without manual effort.
